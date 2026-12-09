@@ -7,7 +7,7 @@
     <title>Смачно й просто — Каталог рецептів і планувальник меню</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <script>
@@ -43,11 +43,16 @@
     <main id="main" class="flex-grow">
         <!-- Hero Section -->
         <section aria-labelledby="hero-title" class="relative w-full h-auto min-h-0 md:h-screen md:min-h-[540px] flex flex-col justify-between bg-gradient-to-b from-amber-50/90 via-background to-amber-100/50 md:bg-none md:bg-transparent overflow-hidden border-b border-border/60 py-4 md:py-0">
-            <img
-                src="assets/hero_section.webp"
-                alt="Напис Смачно й просто з продуктів над порожньою зоною та дерев'яною поличкою з інгредієнтами і стравами внизу"
-                class="hidden md:block absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
-            >
+            <!-- На мобільних (<768px) не завантажує hero_section.webp, на десктопі (>=768px) підставляє повне зображення -->
+            <picture class="hidden md:block absolute inset-0 w-full h-full pointer-events-none select-none">
+                <source media="(min-width: 768px)" srcset="assets/hero_section.webp">
+                <img
+                    src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                    alt="Напис Смачно й просто з продуктів над порожньою зоною та дерев'яною поличкою з інгредієнтами і стравами внизу"
+                    decoding="async"
+                    class="w-full h-full object-cover object-center"
+                >
+            </picture>
 
             <!-- Верхня зона: клавіші переходів на інші HTML-сторінки -->
             <nav aria-label="Швидкий перехід між сторінками" class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-1 md:pt-3.5 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
@@ -95,8 +100,8 @@
 
                     <!-- Центральний блок навпроти: плавна картка рецепта тижня (гортає js/weekreciept.js) -->
                     <div id="hero-week-recipes" data-week-recipes-widget class="lg:col-span-7 flex flex-col items-center">
-                        <article data-week-recipe-card class="w-full max-w-md bg-surface border border-border rounded-2xl overflow-hidden shadow-sm md:shadow-lg transition-[opacity,transform] duration-500 ease-out opacity-100 translate-y-0 flex flex-col">
-                            <div data-recipe-banner class="h-24 sm:h-32 bg-gradient-to-tr from-amber-400 via-yellow-400 to-yellow-300 flex items-center justify-center text-white relative">
+                        <article data-week-recipe-card class="w-full max-w-md min-h-[228px] sm:min-h-[256px] bg-surface border border-border rounded-2xl overflow-hidden shadow-sm md:shadow-lg transition-[opacity,transform] duration-500 ease-out opacity-100 translate-y-0 flex flex-col">
+                            <div data-recipe-banner class="h-24 sm:h-32 bg-gradient-to-tr from-amber-400 via-yellow-400 to-yellow-300 flex items-center justify-center text-white relative shrink-0">
                                 <span class="sr-only">Ілюстрація страви тижня</span>
                                 <i data-recipe-icon class="fa-solid fa-egg text-4xl sm:text-5xl drop-shadow-sm transition-transform duration-500 ease-out" aria-hidden="true"></i>
                                 <span data-recipe-meal class="absolute top-2.5 left-2.5 bg-surface/95 text-text-main text-[11px] font-bold px-3 py-0.5 rounded-full shadow-sm">
@@ -224,6 +229,7 @@
                             width="800"
                             height="600"
                             loading="lazy"
+                            decoding="async"
                             class="w-full h-40 object-cover object-center"
                         >
                         <figcaption class="p-4 text-xs sm:text-sm font-semibold text-text-main">
@@ -238,6 +244,7 @@
                             width="800"
                             height="600"
                             loading="lazy"
+                            decoding="async"
                             class="w-full h-40 object-cover object-center"
                         >
                         <figcaption class="p-4 text-xs sm:text-sm font-semibold text-text-main">
@@ -252,6 +259,7 @@
                             width="800"
                             height="600"
                             loading="lazy"
+                            decoding="async"
                             class="w-full h-40 object-cover object-center"
                         >
                         <figcaption class="p-4 text-xs sm:text-sm font-semibold text-text-main">
@@ -266,6 +274,7 @@
                             width="800"
                             height="600"
                             loading="lazy"
+                            decoding="async"
                             class="w-full h-40 object-cover object-center"
                         >
                         <figcaption class="p-4 text-xs sm:text-sm font-semibold text-text-main">
@@ -278,7 +287,7 @@
     </main>
 
     <footer id="footer" class="bg-stone-900 text-stone-300 pt-12 pb-8 border-t border-stone-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 pb-10">
             <div class="space-y-3">
                 <a href="index.html" class="inline-flex items-center gap-2 text-white font-heading font-extrabold text-lg rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                     <span class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center" aria-hidden="true">
@@ -297,16 +306,7 @@
                     <li><a href="index.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Головна</a></li>
                     <li><a href="catalog.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Каталог рецептів</a></li>
                     <li><a href="planner.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Планувальник меню та покупок</a></li>
-                    <li><a href="about-contacts.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Про сервіс і контакти</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h3 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Сторінки</h3>
-                <ul class="space-y-2 text-sm text-stone-400">
-                    <li><a href="catalog.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Каталог рецептів</a></li>
-                    <li><a href="planner.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Планувальник меню та покупок</a></li>
-                    <li><a href="about-contacts.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Про сервіс і контакти</a></li>
+                    <li><a href="contacts.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Про сервіс і контакти</a></li>
                 </ul>
             </div>
 
