@@ -24,7 +24,7 @@
             title: 'Омлет із сиром та зеленню',
             desc: 'Пишний сніданок на одній пательні з яєць, твердого або кисломолочного сиру та свіжої зелені.',
             price: '~48 грн / порція',
-            icon: 'fa-mug-hot',
+            iconId: '#icon-egg',
             bannerClasses: ['from-amber-300', 'via-yellow-400', 'to-orange-400'],
             url: 'catalog.html?recipe=omelet-spinach-feta'
         },
@@ -35,7 +35,7 @@
             title: 'Куряче філе з рисом та овочами',
             desc: 'Збалансований обід для контейнера з соковитою куркою, розсипчастим рисом і спеціями.',
             price: '~85 грн / порція',
-            icon: 'fa-drumstick-bite',
+            iconId: '#icon-utensils',
             bannerClasses: ['from-amber-500', 'via-orange-400', 'to-yellow-300'],
             url: 'catalog.html?recipe=chicken-rice-bowl'
         },
@@ -46,7 +46,7 @@
             title: 'Гречка по-домашньому з овочами',
             desc: 'Тепла бюджетна вечеря з гречки, обсмаженої цибулі, моркви та духмяних спецій.',
             price: '~52 грн / порція',
-            icon: 'fa-wheat-awn',
+            iconId: '#icon-basket',
             bannerClasses: ['from-orange-500', 'via-amber-500', 'to-yellow-300'],
             url: 'catalog.html?recipe=buckwheat-mushrooms-dinner'
         },
@@ -57,26 +57,33 @@
             title: 'Хрусткий кесадилья-сендвіч із сиром',
             desc: 'Швидкий гарячий перекус між парами з тягучим сиром, томатами й зеленню в підсмаженому лаваші.',
             price: '~55 грн / порція',
-            icon: 'fa-cheese',
+            iconId: '#icon-egg',
             bannerClasses: ['from-yellow-400', 'via-amber-400', 'to-orange-400'],
             url: 'catalog.html?recipe=cheese-quesadilla-snack'
         }
     ];
 
-    const allBannerClasses = [
-        'from-amber-300', 'via-yellow-400', 'to-orange-400',
-        'from-amber-500', 'via-orange-400', 'to-yellow-300',
-        'from-orange-500', 'via-amber-500',
-        'from-yellow-400', 'via-amber-400'
-    ];
-    const allIcons = ['fa-mug-hot', 'fa-drumstick-bite', 'fa-wheat-awn', 'fa-cheese'];
+    const allBannerClasses = [...new Set(recipes.flatMap((item) => item.bannerClasses))];
+    const prefersReducedMotion =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const rotateDelayMs = 4200;
-    const transitionMs = 260;
+    const transitionMs = prefersReducedMotion ? 0 : 220;
     let currentIndex = 0;
     let timerId = null;
     let fadeTimeoutId = null;
     let isTransitioning = false;
+
+    const setSvgIcon = (href) => {
+        if (!iconEl || !href) return;
+        const useEl = iconEl.querySelector('use');
+        if (useEl) {
+            useEl.setAttribute('href', href);
+        } else {
+            iconEl.innerHTML = `<use href="${href}"/>`;
+        }
+    };
 
     const applyRecipeContent = (index) => {
         const item = recipes[index];
@@ -90,10 +97,7 @@
         priceEl.textContent = item.price;
         linkEl.setAttribute('href', item.url);
 
-        if (iconEl) {
-            allIcons.forEach((cls) => iconEl.classList.remove(cls));
-            iconEl.classList.add(item.icon);
-        }
+        setSvgIcon(item.iconId);
 
         if (bannerEl) {
             allBannerClasses.forEach((cls) => bannerEl.classList.remove(cls));
@@ -102,6 +106,11 @@
     };
 
     const setCardVisible = (visible) => {
+        if (prefersReducedMotion) {
+            cardEl.classList.remove('opacity-0', 'translate-y-1.5');
+            cardEl.classList.add('opacity-100', 'translate-y-0');
+            return;
+        }
         if (visible) {
             cardEl.classList.remove('opacity-0', 'translate-y-1.5');
             cardEl.classList.add('opacity-100', 'translate-y-0');
@@ -113,6 +122,14 @@
 
     const showRecipeSmooth = (nextIndex) => {
         if (isTransitioning) return;
+
+        if (transitionMs === 0) {
+            currentIndex = nextIndex;
+            applyRecipeContent(currentIndex);
+            setCardVisible(true);
+            return;
+        }
+
         isTransitioning = true;
 
         if (fadeTimeoutId !== null) {
@@ -132,6 +149,14 @@
                 fadeTimeoutId = null;
             }, transitionMs);
         }, transitionMs);
+    };
+
+    const restartAutoplay = () => {
+        if (timerId !== null) {
+            window.clearInterval(timerId);
+            timerId = null;
+        }
+        startAutoplay();
     };
 
     const startAutoplay = () => {
@@ -156,16 +181,14 @@
     if (prevBtn) {
         prevBtn.addEventListener('click', () => {
             goToStep(-1);
-            stopAutoplay();
-            startAutoplay();
+            restartAutoplay();
         });
     }
 
     if (nextBtn) {
         nextBtn.addEventListener('click', () => {
             goToStep(1);
-            stopAutoplay();
-            startAutoplay();
+            restartAutoplay();
         });
     }
 

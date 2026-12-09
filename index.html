@@ -5,11 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Смачно й просто — каталог швидких і бюджетних рецептів та планувальник домашнього меню для студентів і молоді.">
     <title>Смачно й просто — Каталог рецептів і планувальник меню</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    </noscript>
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <script>
         tailwind.config = {
             theme: {
@@ -27,8 +32,8 @@
                         error: '#DC2626',
                     },
                     fontFamily: {
-                        primary: ['Inter', 'system-ui', 'sans-serif'],
-                        heading: ['Montserrat', 'sans-serif'],
+                        primary: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', '-apple-system', 'sans-serif'],
                     }
                 }
             }
@@ -36,6 +41,60 @@
     </script>
 </head>
 <body class="bg-background text-text-main font-primary flex flex-col min-h-screen antialiased">
+    <!-- Локальний SVG-спрайт замість важкого Font Awesome CDN -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+        <symbol id="icon-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+            <path d="M7 2v20" />
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+        </symbol>
+        <symbol id="icon-egg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 8.13 5 14a7 7 0 0 0 14 0c0-5.87-3.13-12-7-12z" />
+        </symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6" />
+        </symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6" />
+        </symbol>
+        <symbol id="icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m6 9 6 6 6-6" />
+        </symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+        </symbol>
+        <symbol id="icon-stopwatch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="10" x2="14" y1="2" y2="2" />
+            <line x1="12" x2="15" y1="14" y2="11" />
+            <circle cx="12" cy="14" r="8" />
+        </symbol>
+        <symbol id="icon-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+        </symbol>
+        <symbol id="icon-basket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 11-1 9" />
+            <path d="m19 11-4-7" />
+            <path d="M2 11h20" />
+            <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" />
+            <path d="M4.5 15.5h15" />
+            <path d="m5 11 4-7" />
+            <path d="m9 11 1 9" />
+        </symbol>
+        <symbol id="icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+        </symbol>
+        <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </symbol>
+    </svg>
+
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-primary focus:text-white focus:px-3 focus:py-2 focus:rounded-lg focus:font-semibold">
         Перейти до основного контенту
     </a>
@@ -43,15 +102,12 @@
     <main id="main" class="flex-grow">
         <!-- Hero Section -->
         <section aria-labelledby="hero-title" class="relative w-full h-auto min-h-0 md:h-screen md:min-h-[540px] flex flex-col justify-between bg-gradient-to-b from-amber-50/90 via-background to-amber-100/50 md:bg-none md:bg-transparent overflow-hidden border-b border-border/60 py-4 md:py-0">
-            <!-- На мобільних (<768px) не завантажує hero_section.webp, на десктопі (>=768px) підставляє повне зображення -->
             <picture class="hidden md:block absolute inset-0 w-full h-full pointer-events-none select-none">
                 <source media="(min-width: 768px)" srcset="assets/hero_section.webp">
-                <img
-                    src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                    alt="Напис Смачно й просто з продуктів над порожньою зоною та дерев'яною поличкою з інгредієнтами і стравами внизу"
-                    decoding="async"
-                    class="w-full h-full object-cover object-center"
-                >
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                     alt="Напис Смачно й просто з продуктів над порожньою зоною та дерев'яною поличкою з інгредієнтами і стравами внизу"
+                     decoding="async"
+                     class="w-full h-full object-cover object-center">
             </picture>
 
             <!-- Верхня зона: клавіші переходів на інші HTML-сторінки -->
@@ -70,16 +126,16 @@
                 </a>
             </nav>
 
-            <!-- Центральний блок: зліва «Смачно й просто», навпроти — плавна картка рецепта тижня -->
+            <!-- Центральний блок -->
             <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 my-auto pt-3 pb-3 md:pt-1 md:pb-5">
                 <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-3.5 sm:gap-4 lg:gap-6">
                     <!-- Лівий блок: «Смачно й просто» -->
                     <div class="lg:col-span-5 bg-surface md:bg-surface/92 md:backdrop-blur-sm border border-border/80 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-sm md:shadow-md">
                         <div class="flex items-center gap-2.5 mb-2">
                             <span class="w-9 h-9 rounded-xl bg-primary text-white flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
-                                <i class="fa-solid fa-utensils text-sm"></i>
+                                <svg class="w-4 h-4"><use href="#icon-utensils" /></svg>
                             </span>
-                            <h1 id="hero-title" class="font-heading font-extrabold text-xl sm:text-2xl lg:text-3xl tracking-tight text-text-main">
+                            <h1 id="hero-title" class="font-heading font-extrabold text-xl sm:text-2xl lg:text-3xl leading-tight tracking-tight text-text-main">
                                 Смачно <span class="text-primary">й просто</span>
                             </h1>
                         </div>
@@ -98,12 +154,14 @@
                         </div>
                     </div>
 
-                    <!-- Центральний блок навпроти: плавна картка рецепта тижня (гортає js/weekreciept.js) -->
+                    <!-- Картка рецепта тижня -->
                     <div id="hero-week-recipes" data-week-recipes-widget class="lg:col-span-7 flex flex-col items-center">
-                        <article data-week-recipe-card class="w-full max-w-md min-h-[228px] sm:min-h-[256px] bg-surface border border-border rounded-2xl overflow-hidden shadow-sm md:shadow-lg transition-[opacity,transform] duration-500 ease-out opacity-100 translate-y-0 flex flex-col">
+                        <article data-week-recipe-card class="w-full max-w-md min-h-[228px] sm:min-h-[256px] bg-surface border border-border rounded-2xl overflow-hidden shadow-sm md:shadow-lg transition-[opacity,transform] duration-500 ease-out flex flex-col">
                             <div data-recipe-banner class="h-24 sm:h-32 bg-gradient-to-tr from-amber-400 via-yellow-400 to-yellow-300 flex items-center justify-center text-white relative shrink-0">
                                 <span class="sr-only">Ілюстрація страви тижня</span>
-                                <i data-recipe-icon class="fa-solid fa-egg text-4xl sm:text-5xl drop-shadow-sm transition-transform duration-500 ease-out" aria-hidden="true"></i>
+                                <svg data-recipe-icon class="w-10 h-10 sm:w-12 sm:h-12 drop-shadow-sm transition-transform duration-500 ease-out" aria-hidden="true">
+                                    <use href="#icon-egg" />
+                                </svg>
                                 <span data-recipe-meal class="absolute top-2.5 left-2.5 bg-surface/95 text-text-main text-[11px] font-bold px-3 py-0.5 rounded-full shadow-sm">
                                     Сніданок
                                 </span>
@@ -119,11 +177,11 @@
                                             Рецепт тижня
                                         </span>
                                         <div class="flex items-center gap-1">
-                                            <button type="button" data-recipe-prev aria-label="Попередній рецепт" class="w-6 h-6 rounded-full bg-background hover:bg-amber-100 border border-border text-text-main text-[11px] flex items-center justify-center transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                                                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                                            <button type="button" data-recipe-prev aria-label="Попередній рецепт" class="w-6 h-6 rounded-full bg-background hover:bg-amber-100 border border-border text-text-main flex items-center justify-center transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                                <svg class="w-3 h-3" aria-hidden="true"><use href="#icon-chevron-left" /></svg>
                                             </button>
-                                            <button type="button" data-recipe-next aria-label="Наступний рецепт" class="w-6 h-6 rounded-full bg-background hover:bg-amber-100 border border-border text-text-main text-[11px] flex items-center justify-center transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                                                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                                            <button type="button" data-recipe-next aria-label="Наступний рецепт" class="w-6 h-6 rounded-full bg-background hover:bg-amber-100 border border-border text-text-main flex items-center justify-center transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                                <svg class="w-3 h-3" aria-hidden="true"><use href="#icon-chevron-right" /></svg>
                                             </button>
                                         </div>
                                     </div>
@@ -139,7 +197,7 @@
                                     <span data-recipe-price class="font-semibold text-primary-hover">~45 грн / порція</span>
                                     <a data-recipe-link href="catalog.html?recipe=toast-egg-greens" class="font-semibold text-text-main hover:text-primary transition inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                                         <span>Детальніше</span>
-                                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                        <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-arrow-right" /></svg>
                                     </a>
                                 </div>
                             </div>
@@ -152,7 +210,7 @@
             <div class="relative z-10 pt-1 pb-1 md:pt-0 md:pb-4 flex justify-center">
                 <a href="#features" class="bg-primary hover:bg-primary-hover text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow-md transition inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                     <span>Дивитись більше</span>
-                    <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
+                    <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-chevron-down" /></svg>
                 </a>
             </div>
         </section>
@@ -164,7 +222,7 @@
                     <span class="inline-block bg-amber-100 text-primary-hover font-semibold text-xs px-3.5 py-1 rounded-full uppercase tracking-wider">
                         Чому це зручно
                     </span>
-                    <h2 id="features-heading" class="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-text-main mt-2.5">
+                    <h2 id="features-heading" class="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl leading-tight text-text-main mt-2.5">
                         Створено для реального ритму життя
                     </h2>
                     <p class="text-sm sm:text-base text-text-muted mt-2.5">
@@ -174,8 +232,8 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
                     <article class="bg-background border border-border rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-md transition flex flex-col">
-                        <div class="w-12 h-12 rounded-2xl bg-primary text-white flex items-center justify-center text-xl mb-5 shadow-sm" aria-hidden="true">
-                            <i class="fa-solid fa-stopwatch"></i>
+                        <div class="w-12 h-12 rounded-2xl bg-primary text-white flex items-center justify-center mb-5 shadow-sm" aria-hidden="true">
+                            <svg class="w-6 h-6"><use href="#icon-stopwatch" /></svg>
                         </div>
                         <h3 class="font-heading font-bold text-xl text-text-main mb-2">Швидке приготування</h3>
                         <p class="text-sm text-text-muted leading-relaxed">
@@ -184,8 +242,8 @@
                     </article>
 
                     <article class="bg-background border border-border rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-md transition flex flex-col">
-                        <div class="w-12 h-12 rounded-2xl bg-secondary text-text-main flex items-center justify-center text-xl mb-5 shadow-sm" aria-hidden="true">
-                            <i class="fa-solid fa-piggy-bank"></i>
+                        <div class="w-12 h-12 rounded-2xl bg-secondary text-text-main flex items-center justify-center mb-5 shadow-sm" aria-hidden="true">
+                            <svg class="w-6 h-6"><use href="#icon-wallet" /></svg>
                         </div>
                         <h3 class="font-heading font-bold text-xl text-text-main mb-2">Бюджетність та доступність</h3>
                         <p class="text-sm text-text-muted leading-relaxed">
@@ -194,8 +252,8 @@
                     </article>
 
                     <article class="bg-background border border-border rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-md transition flex flex-col">
-                        <div class="w-12 h-12 rounded-2xl bg-accent text-white flex items-center justify-center text-xl mb-5 shadow-sm" aria-hidden="true">
-                            <i class="fa-solid fa-basket-shopping"></i>
+                        <div class="w-12 h-12 rounded-2xl bg-accent text-white flex items-center justify-center mb-5 shadow-sm" aria-hidden="true">
+                            <svg class="w-6 h-6"><use href="#icon-basket" /></svg>
                         </div>
                         <h3 class="font-heading font-bold text-xl text-text-main mb-2">Планувальник меню та покупок</h3>
                         <p class="text-sm text-text-muted leading-relaxed">
@@ -213,7 +271,7 @@
                     <span class="inline-block bg-amber-100 text-primary-hover font-semibold text-xs px-3.5 py-1 rounded-full uppercase tracking-wider">
                         Атмосфера кухні
                     </span>
-                    <h2 id="gallery-heading" class="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-text-main mt-2">
+                    <h2 id="gallery-heading" class="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl leading-tight text-text-main mt-2">
                         Галерея смачних моментів
                     </h2>
                     <p class="text-sm sm:text-base text-text-muted mt-2">
@@ -223,60 +281,52 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                     <figure class="bg-surface border border-border rounded-2xl overflow-hidden shadow-sm">
-                        <img
-                            src="assets/img1.webp"
-                            alt="Ранкова кава, тости та швидкі перекуси на дерев'яній дошці"
-                            width="800"
-                            height="600"
-                            loading="lazy"
-                            decoding="async"
-                            class="w-full h-40 object-cover object-center"
-                        >
+                        <img src="assets/img1.webp"
+                             alt="Ранкова кава, тости та швидкі перекуси на дерев'яній дошці"
+                             width="800"
+                             height="600"
+                             loading="lazy"
+                             decoding="async"
+                             class="w-full h-40 object-cover object-center">
                         <figcaption class="p-4 text-xs sm:text-sm font-semibold text-text-main">
                             Ранкова кава та швидкі перекуси
                         </figcaption>
                     </figure>
 
                     <figure class="bg-surface border border-border rounded-2xl overflow-hidden shadow-sm">
-                        <img
-                            src="assets/img2.webp"
-                            alt="Сезонні овочі, зелень і свіжий салат у мисці на кухонному столі"
-                            width="800"
-                            height="600"
-                            loading="lazy"
-                            decoding="async"
-                            class="w-full h-40 object-cover object-center"
-                        >
+                        <img src="assets/img2.webp"
+                             alt="Сезонні овочі, зелень і свіжий салат у мисці на кухонному столі"
+                             width="800"
+                             height="600"
+                             loading="lazy"
+                             decoding="async"
+                             class="w-full h-40 object-cover object-center">
                         <figcaption class="p-4 text-xs sm:text-sm font-semibold text-text-main">
                             Сезонні овочі та корисні мікси
                         </figcaption>
                     </figure>
 
                     <figure class="bg-surface border border-border rounded-2xl overflow-hidden shadow-sm">
-                        <img
-                            src="assets/img3.webp"
-                            alt="Ароматні спеції, трави та перець чилі у мисочках"
-                            width="800"
-                            height="600"
-                            loading="lazy"
-                            decoding="async"
-                            class="w-full h-40 object-cover object-center"
-                        >
+                        <img src="assets/img3.webp"
+                             alt="Ароматні спеції, трави та перець чилі у мисочках"
+                             width="800"
+                             height="600"
+                             loading="lazy"
+                             decoding="async"
+                             class="w-full h-40 object-cover object-center">
                         <figcaption class="p-4 text-xs sm:text-sm font-semibold text-text-main">
                             Спеції, що змінюють смак базових страв
                         </figcaption>
                     </figure>
 
                     <figure class="bg-surface border border-border rounded-2xl overflow-hidden shadow-sm">
-                        <img
-                            src="assets/img4.webp"
-                            alt="Домашні страви в контейнерах та свіжий хліб на столі"
-                            width="800"
-                            height="600"
-                            loading="lazy"
-                            decoding="async"
-                            class="w-full h-40 object-cover object-center"
-                        >
+                        <img src="assets/img4.webp"
+                             alt="Домашні страви в контейнерах та свіжий хліб на столі"
+                             width="800"
+                             height="600"
+                             loading="lazy"
+                             decoding="async"
+                             class="w-full h-40 object-cover object-center">
                         <figcaption class="p-4 text-xs sm:text-sm font-semibold text-text-main">
                             Домашні заготовки та зручні контейнери
                         </figcaption>
@@ -291,7 +341,7 @@
             <div class="space-y-3">
                 <a href="index.html" class="inline-flex items-center gap-2 text-white font-heading font-extrabold text-lg rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                     <span class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center" aria-hidden="true">
-                        <i class="fa-solid fa-utensils text-sm"></i>
+                        <svg class="w-4 h-4"><use href="#icon-utensils" /></svg>
                     </span>
                     <span>Смачно <span class="text-primary">й просто</span></span>
                 </a>
@@ -314,15 +364,15 @@
                 <h3 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Контакти</h3>
                 <address class="not-italic space-y-2.5 text-sm text-stone-400">
                     <p class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-location-dot text-secondary w-4 text-center" aria-hidden="true"></i>
+                        <svg class="w-4 h-4 text-secondary shrink-0" aria-hidden="true"><use href="#icon-pin" /></svg>
                         <span>м. Львів, простір для студентів</span>
                     </p>
                     <p class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-phone text-secondary w-4 text-center" aria-hidden="true"></i>
+                        <svg class="w-4 h-4 text-secondary shrink-0" aria-hidden="true"><use href="#icon-phone" /></svg>
                         <a href="tel:+380990001122" class="hover:text-white transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">+38 (099) 000-11-22</a>
                     </p>
                     <p class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-envelope text-secondary w-4 text-center" aria-hidden="true"></i>
+                        <svg class="w-4 h-4 text-secondary shrink-0" aria-hidden="true"><use href="#icon-mail" /></svg>
                         <a href="mailto:hello@smachno-prosto.ua" class="hover:text-white transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">hello@smachno-prosto.ua</a>
                     </p>
                 </address>
