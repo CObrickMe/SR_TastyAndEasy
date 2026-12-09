@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Про сервіс «Смачно й просто» та контакти — місія проєкту для студентів і молоді, контактна інформація та інтерактивна форма зворотного зв’язку.">
+    <title>Про сервіс і контакти — Смачно й просто</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F97316',
+                        'primary-hover': '#EA580C',
+                        secondary: '#FACC15',
+                        accent: '#FB923C',
+                        background: '#FFFBEB',
+                        surface: '#FFFFFF',
+                        'text-main': '#1C1917',
+                        'text-muted': '#57534E',
+                        border: '#FDE68A',
+                        error: '#DC2626',
+                    },
+                    fontFamily: {
+                        primary: ['Inter', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-text-main font-primary flex flex-col min-h-screen antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-primary focus:text-white focus:px-3 focus:py-2 focus:rounded-lg focus:font-semibold">
+        Перейти до основного контенту
+    </a>
+
+    <header class="bg-surface/95 backdrop-blur-md border-b border-border sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <a href="index.html" class="inline-flex items-center gap-2.5 text-text-main font-heading font-extrabold text-lg sm:text-xl tracking-tight rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="w-9 h-9 rounded-xl bg-primary text-white flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+                    <i class="fa-solid fa-utensils text-sm"></i>
+                </span>
+                <span>Смачно <span class="text-primary">й просто</span></span>
+            </a>
+
+            <nav aria-label="Головна навігація" class="hidden lg:flex items-center gap-2 text-sm font-semibold">
+                <a href="index.html" class="px-3.5 py-1.5 rounded-full text-text-main hover:bg-amber-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    Головна
+                </a>
+                <a href="catalog.html" class="px-3.5 py-1.5 rounded-full text-text-main hover:bg-amber-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    Каталог рецептів
+                </a>
+                <a href="planner.html" class="px-3.5 py-1.5 rounded-full text-text-main hover:bg-amber-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    Планувальник меню та покупок
+                </a>
+                <a href="contacts.html" aria-current="page" class="px-3.5 py-1.5 rounded-full bg-primary text-white shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                    Про сервіс і контакти
+                </a>
+            </nav>
+
+            <button type="button"
+                    id="mobile-menu-btn"
+                    aria-expanded="false"
+                    aria-controls="mobile-menu"
+                    aria-label="Відкрити меню навігації"
+                    class="lg:hidden w-10 h-10 rounded-xl bg-background border border-border text-text-main hover:text-primary hover:border-primary flex items-center justify-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <i class="fa-solid fa-bars text-base" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <nav id="mobile-menu" aria-label="Мобільна навігація" class="hidden lg:hidden bg-surface border-t border-border px-4 py-3 space-y-1 text-sm font-semibold">
+            <a href="index.html" class="block py-2 px-3.5 rounded-xl text-text-main hover:bg-amber-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                Головна
+            </a>
+            <a href="catalog.html" class="block py-2 px-3.5 rounded-xl text-text-main hover:bg-amber-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                Каталог рецептів
+            </a>
+            <a href="planner.html" class="block py-2 px-3.5 rounded-xl text-text-main hover:bg-amber-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                Планувальник меню та покупок
+            </a>
+            <a href="contacts.html" aria-current="page" class="block py-2 px-3.5 rounded-xl bg-primary text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                Про сервіс і контакти
+            </a>
+        </nav>
+    </header>
+
+    <main id="main" class="flex-grow">
+        <!-- Вступний блок сторінки -->
+        <section aria-labelledby="contacts-heading" class="pt-10 pb-8 sm:pt-12 sm:pb-10 border-b border-border/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <span class="inline-block bg-secondary/45 text-text-main font-bold text-xs px-3.5 py-1 rounded-full uppercase tracking-wider">
+                    Команда та ідея сервісу
+                </span>
+                <h1 id="contacts-heading" class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-text-main mt-2.5 tracking-tight">
+                    Про сервіс і контакти
+                </h1>
+                <p class="text-sm sm:text-base text-text-muted mt-2.5 max-w-2xl leading-relaxed">
+                    Дізнайтеся більше про місію «Смачно й просто», поділіться улюбленим швидким рецептом або надішліть ідею для покращення планувальника меню.
+                </p>
+            </div>
+        </section>
+
+        <!-- Блок «Про сервіс та місія» -->
+        <section aria-labelledby="mission-heading" class="py-10 sm:py-12 lg:py-14 bg-surface border-b border-border/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="bg-background border border-border rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <div class="max-w-3xl space-y-3">
+                        <span class="inline-block bg-amber-100 text-primary-hover font-semibold text-xs px-3.5 py-1 rounded-full uppercase tracking-wider">
+                            Наша місія
+                        </span>
+                        <h2 id="mission-heading" class="font-heading font-bold text-xl sm:text-2xl lg:text-3xl text-text-main">
+                            Допомагати студентам і молоді готувати швидко, бюджетно та без зайвого стресу
+                        </h2>
+                        <p class="text-sm sm:text-base text-text-muted leading-relaxed">
+                            Місія проєкту <strong class="text-text-main">«Смачно й просто»</strong> — зробити домашнє харчування доступним у щільному графіку навчання, роботи та гуртожитку чи орендованої квартири. Ми добираємо перевірені страви на <strong class="text-text-main">10–30 хвилин</strong> зі звичних продуктів, допомагаємо заздалегідь планувати раціон на тиждень і не витрачати зайвий час чи кошти на хаотичні покупки.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Ключові акценти та цінності -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <article class="bg-background border border-border rounded-2xl p-6 shadow-sm flex flex-col">
+                        <div class="w-11 h-11 rounded-2xl bg-primary text-white flex items-center justify-center text-lg mb-4 shadow-sm" aria-hidden="true">
+                            <i class="fa-solid fa-stopwatch"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-text-main mb-2">Швидкість без складної кулінарії</h3>
+                        <p class="text-sm text-text-muted leading-relaxed">
+                            Кожен рецепт розписаний простими кроками під базовий кухонний інвентар — без рідкісних делікатесів і багатогодинного стояння біля плити.
+                        </p>
+                    </article>
+
+                    <article class="bg-background border border-border rounded-2xl p-6 shadow-sm flex flex-col">
+                        <div class="w-11 h-11 rounded-2xl bg-secondary text-text-main flex items-center justify-center text-lg mb-4 shadow-sm" aria-hidden="true">
+                            <i class="fa-solid fa-piggy-bank"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-text-main mb-2">Прозорий студентський бюджет</h3>
+                        <p class="text-sm text-text-muted leading-relaxed">
+                            Для кожної страви вказана орієнтовна вартість порції, а інгредієнти легко повторюються у різних рецептах, щоб продукти не псувалися в холодильнику.
+                        </p>
+                    </article>
+
+                    <article class="bg-background border border-border rounded-2xl p-6 shadow-sm flex flex-col">
+                        <div class="w-11 h-11 rounded-2xl bg-accent text-white flex items-center justify-center text-lg mb-4 shadow-sm" aria-hidden="true">
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-text-main mb-2">Зручне планування меню й покупок</h3>
+                        <p class="text-sm text-text-muted leading-relaxed">
+                            Тижневий планувальник автоматично об’єднує потрібні продукти у єдиний чек-лист із підрахунком бюджету, щоб похід у магазин займав лічені хвилини.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контакти та інтерактивна форма зворотного зв'язку -->
+        <section aria-labelledby="feedback-heading" class="py-10 sm:py-12 lg:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Контактна інформація -->
+                <aside aria-label="Контактна інформація сервісу" class="lg:col-span-5 bg-surface border border-border rounded-2xl sm:rounded-3xl p-6 sm:p-7 shadow-sm space-y-6">
+                    <div>
+                        <span class="inline-block bg-amber-100 text-primary-hover font-semibold text-xs px-3 py-1 rounded-full uppercase tracking-wider">
+                            На зв’язку
+                        </span>
+                        <h2 class="font-heading font-bold text-xl sm:text-2xl text-text-main mt-2">
+                            Контактна інформація
+                        </h2>
+                        <p class="text-sm text-text-muted mt-1.5 leading-relaxed">
+                            Маєте власний рецепт на 15 хвилин, знайшли неточність або хочете запропонувати нову функцію? Напишіть нам зручним способом.
+                        </p>
+                    </div>
+
+                    <address class="not-italic space-y-4 text-sm">
+                        <div class="flex items-start gap-3.5 bg-background border border-border/80 rounded-2xl p-4">
+                            <span class="w-9 h-9 rounded-xl bg-amber-100 text-primary-hover flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </span>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-text-muted">Локація</p>
+                                <p class="font-semibold text-text-main mt-0.5">м. Львів, простір для студентів</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5 bg-background border border-border/80 rounded-2xl p-4">
+                            <span class="w-9 h-9 rounded-xl bg-amber-100 text-primary-hover flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                                <i class="fa-solid fa-phone"></i>
+                            </span>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-text-muted">Телефон</p>
+                                <a href="tel:+380990001122" class="inline-block font-semibold text-text-main hover:text-primary transition mt-0.5 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                    +38 (099) 000-11-22
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5 bg-background border border-border/80 rounded-2xl p-4">
+                            <span class="w-9 h-9 rounded-xl bg-amber-100 text-primary-hover flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                                <i class="fa-solid fa-envelope"></i>
+                            </span>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-text-muted">Електронна пошта</p>
+                                <a href="mailto:hello@smachno-prosto.ua" class="inline-block font-semibold text-text-main hover:text-primary transition mt-0.5 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                    hello@smachno-prosto.ua
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5 bg-background border border-border/80 rounded-2xl p-4">
+                            <span class="w-9 h-9 rounded-xl bg-secondary/45 text-text-main flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                                <i class="fa-solid fa-clock"></i>
+                            </span>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-text-muted">Графік відповіді</p>
+                                <p class="font-semibold text-text-main mt-0.5">Пн–Пт: 09:00 – 19:00</p>
+                                <p class="text-xs text-text-muted mt-0.5">Звернення через форму приймаються цілодобово, відповідаємо протягом 1 робочого дня.</p>
+                            </div>
+                        </div>
+                    </address>
+                </aside>
+
+                <!-- Інтерактивна форма зворотного зв'язку -->
+                <div class="lg:col-span-7 bg-surface border border-border rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <div class="mb-6">
+                        <span class="inline-block bg-secondary/45 text-text-main font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">
+                            Зворотний зв’язок
+                        </span>
+                        <h2 id="feedback-heading" class="font-heading font-bold text-xl sm:text-2xl text-text-main mt-2">
+                            Напишіть нам
+                        </h2>
+                        <p class="text-sm text-text-muted mt-1">
+                            Заповніть форму нижче — ми уважно переглянемо ваше повідомлення або додамо запропонований рецепт у каталог.
+                        </p>
+                    </div>
+
+                    <form id="feedbackForm" novalidate class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="userName" class="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1.5">
+                                    Ім’я <span class="text-error" aria-hidden="true">*</span>
+                                </label>
+                                <input type="text"
+                                       id="userName"
+                                       name="userName"
+                                       autocomplete="name"
+                                       required
+                                       aria-required="true"
+                                       aria-invalid="false"
+                                       aria-describedby="userNameError"
+                                       placeholder="Наприклад: Олена"
+                                       class="w-full px-3.5 py-2.5 rounded-xl bg-background border border-border text-sm text-text-main placeholder:text-text-muted/70 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition">
+                                <p id="userNameError" role="alert" class="hidden text-xs font-medium text-error mt-1.5"></p>
+                            </div>
+
+                            <div>
+                                <label for="userEmail" class="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1.5">
+                                    Email <span class="text-error" aria-hidden="true">*</span>
+                                </label>
+                                <input type="email"
+                                       id="userEmail"
+                                       name="userEmail"
+                                       autocomplete="email"
+                                       required
+                                       aria-required="true"
+                                       aria-invalid="false"
+                                       aria-describedby="userEmailError"
+                                       placeholder="student@example.com"
+                                       class="w-full px-3.5 py-2.5 rounded-xl bg-background border border-border text-sm text-text-main placeholder:text-text-muted/70 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition">
+                                <p id="userEmailError" role="alert" class="hidden text-xs font-medium text-error mt-1.5"></p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="feedbackTopic" class="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1.5">
+                                    Тема звернення
+                                </label>
+                                <select id="feedbackTopic"
+                                        name="feedbackTopic"
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-background border border-border text-sm font-medium text-text-main focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition cursor-pointer">
+                                    <option value="Пропозиція рецепта">Пропозиція рецепта</option>
+                                    <option value="Запитання / підтримка">Запитання / підтримка</option>
+                                    <option value="Відгук про сервіс">Відгук про сервіс</option>
+                                    <option value="Інше">Інше</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="userPhone" class="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1.5">
+                                    Телефон (необов’язково)
+                                </label>
+                                <input type="tel"
+                                       id="userPhone"
+                                       name="userPhone"
+                                       autocomplete="tel"
+                                       aria-invalid="false"
+                                       aria-describedby="userPhoneError"
+                                       placeholder="+38 (099) 000-11-22"
+                                       class="w-full px-3.5 py-2.5 rounded-xl bg-background border border-border text-sm text-text-main placeholder:text-text-muted/70 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition">
+                                <p id="userPhoneError" role="alert" class="hidden text-xs font-medium text-error mt-1.5"></p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <label for="userMessage" class="block text-xs font-bold uppercase tracking-wider text-text-muted">
+                                    Повідомлення <span class="text-error" aria-hidden="true">*</span>
+                                </label>
+                                <span id="messageCharCount" class="text-[11px] text-text-muted">Мінімум 10 символів</span>
+                            </div>
+                            <textarea id="userMessage"
+                                      name="userMessage"
+                                      rows="5"
+                                      required
+                                      aria-required="true"
+                                      aria-invalid="false"
+                                      aria-describedby="userMessageError"
+                                      placeholder="Опишіть ваш рецепт, запитання або пропозицію щодо роботи планувальника меню..."
+                                      class="w-full px-3.5 py-2.5 rounded-xl bg-background border border-border text-sm text-text-main placeholder:text-text-muted/70 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition resize-y"></textarea>
+                            <p id="userMessageError" role="alert" class="hidden text-xs font-medium text-error mt-1.5"></p>
+                        </div>
+
+                        <div>
+                            <label for="feedbackConsent" class="flex items-start gap-2.5 cursor-pointer select-none">
+                                <input type="checkbox"
+                                       id="feedbackConsent"
+                                       name="feedbackConsent"
+                                       required
+                                       aria-required="true"
+                                       aria-invalid="false"
+                                       aria-describedby="feedbackConsentError"
+                                       class="mt-0.5 w-4 h-4 accent-primary rounded border-border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                <span class="text-xs sm:text-sm text-text-muted leading-snug">
+                                    Погоджуюся на обробку вказаних контактних даних для зворотного зв’язку щодо мого звернення. <span class="text-error" aria-hidden="true">*</span>
+                                </span>
+                            </label>
+                            <p id="feedbackConsentError" role="alert" class="hidden text-xs font-medium text-error mt-1.5"></p>
+                        </div>
+
+                        <div class="pt-1 flex flex-wrap items-center justify-between gap-3">
+                            <p class="text-xs text-text-muted">
+                                Поля, позначені <span class="text-error font-semibold">*</span>, обов’язкові для заповнення.
+                            </p>
+                            <button type="submit"
+                                    class="bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-sm transition inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                                <i class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i>
+                                <span>Надіслати повідомлення</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальне вікно підтвердження -->
+    <div id="successModal"
+         role="dialog"
+         aria-modal="true"
+         aria-hidden="true"
+         aria-labelledby="modalTitle"
+         class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-xs p-4 items-center justify-center opacity-0 transition-opacity duration-300">
+        <div id="modalContent"
+             class="bg-surface border border-border rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-xl text-center space-y-4 scale-95 opacity-0 transition-all duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-primary text-white flex items-center justify-center text-xl mx-auto shadow-sm" aria-hidden="true">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h2 id="modalTitle" class="font-heading font-bold text-xl text-text-main">
+                Дякуємо! Звернення надіслано
+            </h2>
+            <p id="modalSummary" class="text-sm text-text-muted leading-relaxed">
+                Ми отримали ваше повідомлення та відповімо найближчим часом.
+            </p>
+            <button type="button"
+                    id="closeModalBtn"
+                    class="bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-sm transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                Закрити
+            </button>
+        </div>
+    </div>
+
+    <footer id="footer" class="bg-stone-900 text-stone-300 pt-12 pb-8 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10">
+            <div class="space-y-3">
+                <a href="index.html" class="inline-flex items-center gap-2 text-white font-heading font-extrabold text-lg rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center" aria-hidden="true">
+                        <i class="fa-solid fa-utensils text-sm"></i>
+                    </span>
+                    <span>Смачно <span class="text-primary">й просто</span></span>
+                </a>
+                <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
+                    Каталог швидких рецептів і планувальник домашнього меню для студентів і молоді.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Навігація</h3>
+                <ul class="space-y-2 text-sm text-stone-400">
+                    <li><a href="index.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Головна</a></li>
+                    <li><a href="catalog.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Каталог рецептів</a></li>
+                    <li><a href="planner.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Планувальник меню та покупок</a></li>
+                    <li><a href="contacts.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Про сервіс і контакти</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Сторінки</h3>
+                <ul class="space-y-2 text-sm text-stone-400">
+                    <li><a href="catalog.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Каталог рецептів</a></li>
+                    <li><a href="planner.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Планувальник меню та покупок</a></li>
+                    <li><a href="contacts.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Про сервіс і контакти</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Контакти</h3>
+                <address class="not-italic space-y-2.5 text-sm text-stone-400">
+                    <p class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-location-dot text-secondary w-4 text-center" aria-hidden="true"></i>
+                        <span>м. Львів, простір для студентів</span>
+                    </p>
+                    <p class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-phone text-secondary w-4 text-center" aria-hidden="true"></i>
+                        <a href="tel:+380990001122" class="hover:text-white transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">+38 (099) 000-11-22</a>
+                    </p>
+                    <p class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-envelope text-secondary w-4 text-center" aria-hidden="true"></i>
+                        <a href="mailto:hello@smachno-prosto.ua" class="hover:text-white transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">hello@smachno-prosto.ua</a>
+                    </p>
+                </address>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 border-t border-stone-800 text-center text-xs sm:text-sm text-stone-400">
+            &copy; Смачно й просто 2026. Всі права захищені.
+        </div>
+    </footer>
+
+    <script>
+        (() => {
+            'use strict';
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    const expanded = mobileMenu.classList.toggle('hidden') === false;
+                    mobileBtn.setAttribute('aria-expanded', String(expanded));
+                });
+            }
+        })();
+    </script>
+    <script src="js/validation.js" defer></script>
+</body>
+</html>

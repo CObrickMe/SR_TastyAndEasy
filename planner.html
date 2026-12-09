@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Планувальник меню та покупок «Смачно й просто» — інтерактивне планування раціону на тиждень та автоматичний чек-лист продуктів для студентів і молоді.">
+    <title>Планувальник меню та покупок — Смачно й просто</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F97316',
+                        'primary-hover': '#EA580C',
+                        secondary: '#FACC15',
+                        accent: '#FB923C',
+                        background: '#FFFBEB',
+                        surface: '#FFFFFF',
+                        'text-main': '#1C1917',
+                        'text-muted': '#57534E',
+                        border: '#FDE68A',
+                        error: '#DC2626',
+                    },
+                    fontFamily: {
+                        primary: ['Inter', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            header, footer, .no-print { display: none !important; }
+            body { background: #FFFFFF !important; color: #1C1917 !important; }
+            .print-card { border: 1px solid #D6D3D1 !important; box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-background text-text-main font-primary flex flex-col min-h-screen antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-primary focus:text-white focus:px-3 focus:py-2 focus:rounded-lg focus:font-semibold">
+        Перейти до основного контенту
+    </a>
+
+    <header class="bg-surface/95 backdrop-blur-md border-b border-border sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <a href="index.html" class="inline-flex items-center gap-2.5 text-text-main font-heading font-extrabold text-lg sm:text-xl tracking-tight rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="w-9 h-9 rounded-xl bg-primary text-white flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+                    <i class="fa-solid fa-utensils text-sm"></i>
+                </span>
+                <span>Смачно <span class="text-primary">й просто</span></span>
+            </a>
+
+            <nav aria-label="Головна навігація" class="hidden lg:flex items-center gap-2 text-sm font-semibold">
+                <a href="index.html" class="px-3.5 py-1.5 rounded-full text-text-main hover:bg-amber-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    Головна
+                </a>
+                <a href="catalog.html" class="px-3.5 py-1.5 rounded-full text-text-main hover:bg-amber-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    Каталог рецептів
+                </a>
+                <a href="planner.html" aria-current="page" class="px-3.5 py-1.5 rounded-full bg-primary text-white shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                    Планувальник меню та покупок
+                </a>
+                <a href="contacts.html" class="px-3.5 py-1.5 rounded-full text-text-main hover:bg-amber-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    Про сервіс і контакти
+                </a>
+            </nav>
+
+            <button
+                type="button"
+                id="mobile-menu-btn"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+                aria-label="Відкрити меню навігації"
+                class="lg:hidden w-10 h-10 rounded-xl bg-background border border-border text-text-main hover:text-primary hover:border-primary flex items-center justify-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+                <i class="fa-solid fa-bars text-base" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <nav id="mobile-menu" aria-label="Мобільна навігація" class="hidden lg:hidden bg-surface border-t border-border px-4 py-3 space-y-1 text-sm font-semibold">
+            <a href="index.html" class="block py-2 px-3.5 rounded-xl text-text-main hover:bg-amber-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                Головна
+            </a>
+            <a href="catalog.html" class="block py-2 px-3.5 rounded-xl text-text-main hover:bg-amber-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                Каталог рецептів
+            </a>
+            <a href="planner.html" aria-current="page" class="block py-2 px-3.5 rounded-xl bg-primary text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                Планувальник меню та покупок
+            </a>
+            <a href="about-contacts.html" class="block py-2 px-3.5 rounded-xl text-text-main hover:bg-amber-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                Про сервіс і контакти
+            </a>
+        </nav>
+    </header>
+
+    <main id="main" class="flex-grow">
+        <!-- Заголовок сторінки та швидкі підсумкові лічильники -->
+        <section aria-labelledby="planner-heading" class="pt-10 pb-6 sm:pt-12 sm:pb-8 border-b border-border/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                    <div>
+                        <span class="inline-block bg-secondary/45 text-text-main font-bold text-xs px-3.5 py-1 rounded-full uppercase tracking-wider">
+                            Раціон і чек-лист
+                        </span>
+                        <h1 id="planner-heading" class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-text-main mt-2.5 tracking-tight">
+                            Планувальник меню та покупок
+                        </h1>
+                        <p class="text-sm sm:text-base text-text-muted mt-2 max-w-2xl leading-relaxed">
+                            Складайте меню на тиждень під студентський бюджет і графік пар — інгредієнти автоматично зберуться у зручний список покупок.
+                        </p>
+                    </div>
+
+                    <div class="no-print flex flex-wrap items-center gap-2.5">
+                        <a href="catalog.html" class="bg-surface hover:bg-amber-50 text-text-main border border-border text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            <i class="fa-solid fa-plus mr-1.5 text-primary" aria-hidden="true"></i>Додати з каталогу
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Швидкі підсумкові лічильники (синхронізуються через js/planner.js) -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-surface border border-border rounded-2xl p-4 shadow-sm flex items-center gap-3.5">
+                        <span class="w-10 h-10 rounded-xl bg-amber-100 text-primary-hover flex items-center justify-center shrink-0" aria-hidden="true">
+                            <i class="fa-solid fa-calendar-check text-base"></i>
+                        </span>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-text-muted">Заплановано страв</p>
+                            <p data-stat-meals id="stat-meals-count" class="font-heading font-bold text-lg sm:text-xl text-text-main">0 страв (0 порц.)</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface border border-border rounded-2xl p-4 shadow-sm flex items-center gap-3.5">
+                        <span class="w-10 h-10 rounded-xl bg-secondary/40 text-text-main flex items-center justify-center shrink-0" aria-hidden="true">
+                            <i class="fa-solid fa-wallet text-base"></i>
+                        </span>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-text-muted">Орієнтовний бюджет</p>
+                            <p data-stat-budget id="stat-budget-total" class="font-heading font-bold text-lg sm:text-xl text-primary-hover">0 грн</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface border border-border rounded-2xl p-4 shadow-sm flex items-center gap-3.5">
+                        <span class="w-10 h-10 rounded-xl bg-orange-100 text-primary-hover flex items-center justify-center shrink-0" aria-hidden="true">
+                            <i class="fa-solid fa-list-check text-base"></i>
+                        </span>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-text-muted">У списку покупок</p>
+                            <p data-stat-shopping id="stat-shopping-count" class="font-heading font-bold text-lg sm:text-xl text-text-main">0 продуктів</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контейнер інтеграції JS-віджета (js/planner.js) -->
+        <section aria-label="Інтерактивний планувальник меню та список покупок" class="py-8 sm:py-10 lg:py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div
+                    id="planner-widget"
+                    data-planner-widget
+                    data-storage-menu="smachno_week_menu"
+                    data-storage-planner="smachno_planner_state_v1"
+                    class="space-y-8"
+                >
+                    <!-- Повідомлення про помилки / валідацію -->
+                    <div
+                        data-planner-error
+                        role="alert"
+                        aria-live="polite"
+                        class="hidden bg-red-50 border border-error/40 text-error rounded-2xl px-4 py-3 text-sm font-medium flex items-center justify-between gap-3"
+                    >
+                        <span data-error-text>Перевірте введені дані.</span>
+                        <button type="button" data-dismiss-error aria-label="Сховати повідомлення про помилку" class="text-error hover:opacity-80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error rounded">
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <!-- Панель швидкого додавання страви у раціон -->
+                    <div class="no-print bg-surface border border-border rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm">
+                        <form data-add-meal-form novalidate class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+                            <div class="lg:col-span-2">
+                                <label for="planner-day" class="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1.5">
+                                    День тижня
+                                </label>
+                                <select id="planner-day" data-meal-day class="w-full px-3 py-2.5 rounded-xl bg-background border border-border text-sm font-medium text-text-main focus:outline-none focus:ring-2 focus:ring-primary">
+                                    <option value="mon">Понеділок</option>
+                                    <option value="tue">Вівторок</option>
+                                    <option value="wed">Середа</option>
+                                    <option value="thu">Четвер</option>
+                                    <option value="fri">П’ятниця</option>
+                                    <option value="sat">Субота</option>
+                                    <option value="sun">Неділя</option>
+                                </select>
+                            </div>
+
+                            <div class="lg:col-span-2">
+                                <label for="planner-meal-type" class="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1.5">
+                                    Прийом їжі
+                                </label>
+                                <select id="planner-meal-type" data-meal-type class="w-full px-3 py-2.5 rounded-xl bg-background border border-border text-sm font-medium text-text-main focus:outline-none focus:ring-2 focus:ring-primary">
+                                    <option value="Сніданок">Сніданок</option>
+                                    <option value="Обід">Обід</option>
+                                    <option value="Вечеря">Вечеря</option>
+                                    <option value="Перекус">Перекус</option>
+                                </select>
+                            </div>
+
+                            <div class="lg:col-span-4">
+                                <label for="planner-recipe-select" class="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1.5">
+                                    Страва з каталогу
+                                </label>
+                                <select id="planner-recipe-select" data-meal-recipe class="w-full px-3 py-2.5 rounded-xl bg-background border border-border text-sm font-medium text-text-main focus:outline-none focus:ring-2 focus:ring-primary">
+                                    <option value="toast-egg-greens">Тости з яйцем та зеленню (~45 грн)</option>
+                                    <option value="omelet-spinach-feta">Омлет із сиром та зеленню (~48 грн)</option>
+                                    <option value="noodles-veggies-sesame">Локшина з овочами та кунжутом (~65 грн)</option>
+                                    <option value="chicken-rice-bowl">Куряче філе з рисом та овочами (~85 грн)</option>
+                                    <option value="roasted-potatoes-herbs">Рум’яна картопля з травами (~50 грн)</option>
+                                    <option value="buckwheat-mushrooms-dinner">Гречка по-домашньому з овочами (~52 грн)</option>
+                                    <option value="pasta-chicken-cream">Паста з куркою та ніжним соусом (~78 грн)</option>
+                                    <option value="cheese-quesadilla-snack">Хрусткий кесадилья-сендвіч із сиром (~55 грн)</option>
+                                    <option value="veggie-cottage-toast">Свіжі хлібці з кисломолочним сиром (~38 грн)</option>
+                                </select>
+                            </div>
+
+                            <div class="lg:col-span-2">
+                                <label for="planner-servings" class="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1.5">
+                                    Порції (1–12)
+                                </label>
+                                <input
+                                    type="number"
+                                    id="planner-servings"
+                                    data-meal-servings
+                                    min="1"
+                                    max="12"
+                                    step="1"
+                                    value="1"
+                                    class="w-full px-3 py-2.5 rounded-xl bg-background border border-border text-sm font-medium text-text-main focus:outline-none focus:ring-2 focus:ring-primary"
+                                >
+                            </div>
+
+                            <div class="lg:col-span-2">
+                                <button
+                                    type="submit"
+                                    class="w-full bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                                >
+                                    Додати в меню
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Основна двоколонкова зона: Тижневий планувальник + Чек-лист покупок -->
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 lg:gap-8 items-start">
+                        <!-- Тижневий планувальник раціону -->
+                        <div class="xl:col-span-7 bg-surface border border-border rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-sm print-card space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border/70">
+                                <div>
+                                    <h2 class="font-heading font-bold text-xl text-text-main">Тижневий раціон</h2>
+                                    <p class="text-xs sm:text-sm text-text-muted">Змінюйте кількість порцій або прибирайте зайві страви</p>
+                                </div>
+                                <button
+                                    type="button"
+                                    data-clear-plan
+                                    class="no-print text-xs font-semibold text-error hover:bg-red-50 border border-red-200 px-3.5 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
+                                >
+                                    Очистити план
+                                </button>
+                            </div>
+
+                            <!-- Слот порожнього стану -->
+                            <div data-planner-empty class="hidden bg-background border border-dashed border-border rounded-2xl p-8 text-center space-y-2">
+                                <p class="font-heading font-bold text-base text-text-main">Меню на тиждень поки порожнє</p>
+                                <p class="text-xs sm:text-sm text-text-muted">Додайте страву вище або оберіть рецепти у каталозі.</p>
+                            </div>
+
+                            <!-- Слот рендерингу тижневої сітки -->
+                            <div data-planner-grid class="space-y-4"></div>
+                        </div>
+
+                        <!-- Автоматичний чек-лист покупок -->
+                        <aside aria-label="Чек-лист покупок" class="xl:col-span-5 bg-surface border border-border rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-sm print-card space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border/70">
+                                <div>
+                                    <h2 class="font-heading font-bold text-xl text-text-main">Чек-лист покупок</h2>
+                                    <p class="text-xs sm:text-sm text-text-muted">Автозбір інгредієнтів за обраним меню та порціями</p>
+                                </div>
+                                <span data-shopping-cost class="font-heading font-bold text-sm bg-amber-100 text-primary-hover px-3 py-1 rounded-full">
+                                    0 грн
+                                </span>
+                            </div>
+
+                            <!-- Форма додавання власного продукту -->
+                            <form data-custom-item-form novalidate class="no-print grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                                <div class="sm:col-span-5">
+                                    <label for="custom-product-name" class="sr-only">Назва продукту</label>
+                                    <input
+                                        type="text"
+                                        id="custom-product-name"
+                                        data-custom-item-name
+                                        placeholder="Свій продукт (напр. Кава)"
+                                        class="w-full px-3 py-2 rounded-xl bg-background border border-border text-xs sm:text-sm text-text-main placeholder:text-text-muted/70 focus:outline-none focus:ring-2 focus:ring-primary"
+                                    >
+                                </div>
+                                <div class="sm:col-span-3">
+                                    <label for="custom-product-qty" class="sr-only">Кількість або одиниця</label>
+                                    <input
+                                        type="text"
+                                        id="custom-product-qty"
+                                        data-custom-item-qty
+                                        placeholder="1 уп."
+                                        class="w-full px-3 py-2 rounded-xl bg-background border border-border text-xs sm:text-sm text-text-main placeholder:text-text-muted/70 focus:outline-none focus:ring-2 focus:ring-primary"
+                                    >
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label for="custom-product-price" class="sr-only">Ціна в гривнях</label>
+                                    <input
+                                        type="number"
+                                        id="custom-product-price"
+                                        data-custom-item-price
+                                        min="0"
+                                        step="1"
+                                        placeholder="грн"
+                                        class="w-full px-3 py-2 rounded-xl bg-background border border-border text-xs sm:text-sm text-text-main placeholder:text-text-muted/70 focus:outline-none focus:ring-2 focus:ring-primary"
+                                    >
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <button
+                                        type="submit"
+                                        aria-label="Додати продукт до списку покупок"
+                                        class="w-full bg-secondary/90 hover:bg-secondary text-text-main text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                    >
+                                        + Додати
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Слот чек-листа інгредієнтів -->
+                            <div data-shopping-list class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1"></div>
+
+                            <!-- Дії зі списком покупок -->
+                            <div class="no-print pt-4 border-t border-border/70 flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button
+                                        type="button"
+                                        data-copy-shopping
+                                        class="bg-background hover:bg-amber-100 border border-border text-text-main text-xs font-semibold px-3.5 py-2 rounded-full inline-flex items-center gap-1.5 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                    >
+                                        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                                        <span>Копіювати</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        data-print-shopping
+                                        class="bg-background hover:bg-amber-100 border border-border text-text-main text-xs font-semibold px-3.5 py-2 rounded-full inline-flex items-center gap-1.5 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                    >
+                                        <i class="fa-solid fa-print" aria-hidden="true"></i>
+                                        <span>Друк</span>
+                                    </button>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button
+                                        type="button"
+                                        data-clear-purchased
+                                        class="text-xs font-semibold text-text-muted hover:text-text-main bg-background hover:bg-amber-100 border border-border px-3 py-2 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                    >
+                                        Прибрати куплене
+                                    </button>
+                                    <button
+                                        type="button"
+                                        data-reset-all
+                                        class="text-xs font-semibold text-primary-hover hover:text-primary bg-amber-50 hover:bg-amber-100 border border-border px-3 py-2 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                    >
+                                        Скинути список
+                                    </button>
+                                </div>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer" class="bg-stone-900 text-stone-300 pt-12 pb-8 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10">
+            <div class="space-y-3">
+                <a href="index.html" class="inline-flex items-center gap-2 text-white font-heading font-extrabold text-lg rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center" aria-hidden="true">
+                        <i class="fa-solid fa-utensils text-sm"></i>
+                    </span>
+                    <span>Смачно <span class="text-primary">й просто</span></span>
+                </a>
+                <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
+                    Каталог швидких рецептів і планувальник домашнього меню для студентів і молоді.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Навігація</h3>
+                <ul class="space-y-2 text-sm text-stone-400">
+                    <li><a href="index.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Головна</a></li>
+                    <li><a href="catalog.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Каталог рецептів</a></li>
+                    <li><a href="planner.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Планувальник меню та покупок</a></li>
+                    <li><a href="about-contacts.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Про сервіс і контакти</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Сторінки</h3>
+                <ul class="space-y-2 text-sm text-stone-400">
+                    <li><a href="catalog.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Каталог рецептів</a></li>
+                    <li><a href="planner.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Планувальник меню та покупок</a></li>
+                    <li><a href="about-contacts.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Про сервіс і контакти</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Контакти</h3>
+                <address class="not-italic space-y-2.5 text-sm text-stone-400">
+                    <p class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-location-dot text-secondary w-4 text-center" aria-hidden="true"></i>
+                        <span>м. Львів, простір для студентів</span>
+                    </p>
+                    <p class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-phone text-secondary w-4 text-center" aria-hidden="true"></i>
+                        <a href="tel:+380990001122" class="hover:text-white transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">+38 (099) 000-11-22</a>
+                    </p>
+                    <p class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-envelope text-secondary w-4 text-center" aria-hidden="true"></i>
+                        <a href="mailto:hello@smachno-prosto.ua" class="hover:text-white transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">hello@smachno-prosto.ua</a>
+                    </p>
+                </address>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 border-t border-stone-800 text-center text-xs sm:text-sm text-stone-400">
+            &copy; Смачно й просто 2026. Всі права захищені.
+        </div>
+    </footer>
+
+    <script>
+        (() => {
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    const expanded = mobileMenu.classList.toggle('hidden') === false;
+                    mobileBtn.setAttribute('aria-expanded', String(expanded));
+                });
+            }
+        })();
+    </script>
+    <script src="js/planner.js" defer></script>
+</body>
+</html>

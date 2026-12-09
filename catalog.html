@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Каталог швидких і бюджетних рецептів «Смачно й просто» для студентів і молоді: фільтрація за категоріями, часом приготування та інгредієнтами.">
+    <title>Каталог рецептів — Смачно й просто</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F97316',
+                        'primary-hover': '#EA580C',
+                        secondary: '#FACC15',
+                        accent: '#FB923C',
+                        background: '#FFFBEB',
+                        surface: '#FFFFFF',
+                        'text-main': '#1C1917',
+                        'text-muted': '#57534E',
+                        border: '#FDE68A',
+                        error: '#DC2626',
+                    },
+                    fontFamily: {
+                        primary: ['Inter', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-text-main font-primary flex flex-col min-h-screen antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-primary focus:text-white focus:px-3 focus:py-2 focus:rounded-lg focus:font-semibold">
+        Перейти до основного контенту
+    </a>
+
+    <header class="bg-surface/95 backdrop-blur-md border-b border-border sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <a href="index.html" class="inline-flex items-center gap-2.5 text-text-main font-heading font-extrabold text-lg sm:text-xl tracking-tight rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="w-9 h-9 rounded-xl bg-primary text-white flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+                    <i class="fa-solid fa-utensils text-sm"></i>
+                </span>
+                <span>Смачно <span class="text-primary">й просто</span></span>
+            </a>
+
+            <nav aria-label="Головна навігація" class="hidden lg:flex items-center gap-2 text-sm font-semibold">
+                <a href="index.html" class="px-3.5 py-1.5 rounded-full text-text-main hover:bg-amber-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    Головна
+                </a>
+                <a href="catalog.html" aria-current="page" class="px-3.5 py-1.5 rounded-full bg-primary text-white shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                    Каталог рецептів
+                </a>
+                <a href="planner.html" class="px-3.5 py-1.5 rounded-full text-text-main hover:bg-amber-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    Планувальник меню та покупок
+                </a>
+                <a href="contacts.html" class="px-3.5 py-1.5 rounded-full text-text-main hover:bg-amber-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    Про сервіс і контакти
+                </a>
+            </nav>
+
+            <button
+                type="button"
+                id="mobile-menu-btn"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+                aria-label="Відкрити меню навігації"
+                class="lg:hidden w-10 h-10 rounded-xl bg-background border border-border text-text-main hover:text-primary hover:border-primary flex items-center justify-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+                <i class="fa-solid fa-bars text-base" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <nav id="mobile-menu" aria-label="Мобільна навігація" class="hidden lg:hidden bg-surface border-t border-border px-4 py-3 space-y-1 text-sm font-semibold">
+            <a href="index.html" class="block py-2 px-3.5 rounded-xl text-text-main hover:bg-amber-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                Головна
+            </a>
+            <a href="catalog.html" aria-current="page" class="block py-2 px-3.5 rounded-xl bg-primary text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                Каталог рецептів
+            </a>
+            <a href="planner.html" class="block py-2 px-3.5 rounded-xl text-text-main hover:bg-amber-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                Планувальник меню та покупок
+            </a>
+            <a href="contacts.html" class="block py-2 px-3.5 rounded-xl text-text-main hover:bg-amber-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                Про сервіс і контакти
+            </a>
+        </nav>
+    </header>
+
+    <main id="main" class="flex-grow">
+        <!-- Вступний блок каталогу -->
+        <section aria-labelledby="catalog-heading" class="pt-10 pb-6 sm:pt-12 sm:pb-8 border-b border-border/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div>
+                    <span class="inline-block bg-secondary/45 text-text-main font-bold text-xs px-3.5 py-1 rounded-full uppercase tracking-wider">
+                        Каталог ідей
+                    </span>
+                    <h1 id="catalog-heading" class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-text-main mt-2.5 tracking-tight">
+                        Каталог швидких і бюджетних рецептів
+                    </h1>
+                    <p class="text-sm sm:text-base text-text-muted mt-2 max-w-2xl leading-relaxed">
+                        Підбирайте страви зі звичних продуктів на 10–30 хвилин — для навчання, роботи й затишних вечерь без зайвих витрат.
+                    </p>
+                </div>
+
+                <div class="bg-surface border border-border rounded-2xl px-4 py-3 shadow-sm shrink-0 flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-amber-100 text-primary-hover flex items-center justify-center" aria-hidden="true">
+                        <i class="fa-solid fa-bowl-food text-sm"></i>
+                    </span>
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-text-muted">Доступно страв</p>
+                        <p id="recipes-count" class="font-heading font-bold text-base sm:text-lg text-text-main">9 рецептів</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Панель фільтрації та пошуку -->
+        <section id="catalog-filters" aria-label="Фільтрація та пошук рецептів" class="py-6 sm:py-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-surface border border-border rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm space-y-5">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+                        <!-- Пошук за назвою або інгредієнтами -->
+                        <div class="lg:col-span-6">
+                            <label for="ingredient-search" class="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1.5">
+                                Пошук за стравою або інгредієнтами
+                            </label>
+                            <div class="relative flex items-center">
+                                <i class="fa-solid fa-magnifying-glass text-text-muted text-sm absolute left-4 pointer-events-none" aria-hidden="true"></i>
+                                <input
+                                    type="search"
+                                    id="ingredient-search"
+                                    placeholder="Наприклад: яйця, курка, картопля, сир..."
+                                    class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-background border border-border text-sm text-text-main placeholder:text-text-muted/70 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition"
+                                >
+                                <button
+                                    type="button"
+                                    id="clear-search-btn"
+                                    aria-label="Очистити пошуковий запит"
+                                    class="hidden absolute right-2.5 w-7 h-7 rounded-lg text-text-muted hover:text-primary hover:bg-amber-100 flex items-center justify-center transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                >
+                                    <i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Фільтр за часом приготування -->
+                        <div class="lg:col-span-3">
+                            <label for="time-filter" class="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1.5">
+                                Час приготування
+                            </label>
+                            <select
+                                id="time-filter"
+                                data-filter-time
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-background border border-border text-sm font-medium text-text-main focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition cursor-pointer"
+                            >
+                                <option value="all" selected>Будь-який час</option>
+                                <option value="10">До 10 хв</option>
+                                <option value="20">До 20 хв</option>
+                                <option value="30">До 30 хв</option>
+                            </select>
+                        </div>
+
+                        <!-- Сортування -->
+                        <div class="lg:col-span-3">
+                            <label for="catalog-sort" class="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1.5">
+                                Сортування
+                            </label>
+                            <select
+                                id="catalog-sort"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-background border border-border text-sm font-medium text-text-main focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition cursor-pointer"
+                            >
+                                <option value="default" selected>За замовчуванням</option>
+                                <option value="time-asc">Найшвидші спочатку</option>
+                                <option value="price-asc">Найбюджетніші спочатку</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Категорії прийому їжі -->
+                    <div class="pt-3 border-t border-border/70 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Категорії прийому їжі">
+                            <span class="text-xs font-bold uppercase tracking-wider text-text-muted mr-1">Категорія:</span>
+                            <button type="button" data-filter-category="all" aria-pressed="true" class="bg-primary text-white text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-sm transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                Усі страви
+                            </button>
+                            <button type="button" data-filter-category="breakfast" aria-pressed="false" class="bg-background hover:bg-amber-100 border border-border text-text-main text-xs font-semibold px-3.5 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                Сніданки
+                            </button>
+                            <button type="button" data-filter-category="lunch" aria-pressed="false" class="bg-background hover:bg-amber-100 border border-border text-text-main text-xs font-semibold px-3.5 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                Обіди
+                            </button>
+                            <button type="button" data-filter-category="dinner" aria-pressed="false" class="bg-background hover:bg-amber-100 border border-border text-text-main text-xs font-semibold px-3.5 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                Вечері
+                            </button>
+                            <button type="button" data-filter-category="snack" aria-pressed="false" class="bg-background hover:bg-amber-100 border border-border text-text-main text-xs font-semibold px-3.5 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                Перекуси
+                            </button>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="reset-filters-btn"
+                            class="self-start md:self-auto text-xs font-semibold text-primary-hover hover:text-primary bg-amber-50 hover:bg-amber-100 border border-border px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                            <i class="fa-solid fa-rotate-left text-[11px]" aria-hidden="true"></i>
+                            <span>Скинути фільтри</span>
+                        </button>
+                    </div>
+
+                    <!-- Швидкі теги інгредієнтів -->
+                    <div class="pt-3 border-t border-border/70 flex flex-wrap items-center gap-2" role="group" aria-label="Швидкий вибір інгредієнтів">
+                        <span class="text-xs font-bold uppercase tracking-wider text-text-muted mr-1">Інгредієнти:</span>
+                        <button type="button" data-ingredient="яйця" aria-pressed="false" class="bg-background hover:bg-amber-100 border border-border text-text-main text-xs font-semibold px-3 py-1 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            Яйця
+                        </button>
+                        <button type="button" data-ingredient="курка" aria-pressed="false" class="bg-background hover:bg-amber-100 border border-border text-text-main text-xs font-semibold px-3 py-1 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            Курка
+                        </button>
+                        <button type="button" data-ingredient="картопля" aria-pressed="false" class="bg-background hover:bg-amber-100 border border-border text-text-main text-xs font-semibold px-3 py-1 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            Картопля
+                        </button>
+                        <button type="button" data-ingredient="макарони локшина" aria-pressed="false" class="bg-background hover:bg-amber-100 border border-border text-text-main text-xs font-semibold px-3 py-1 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            Макарони та локшина
+                        </button>
+                        <button type="button" data-ingredient="сир" aria-pressed="false" class="bg-background hover:bg-amber-100 border border-border text-text-main text-xs font-semibold px-3 py-1 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            Сир
+                        </button>
+                        <button type="button" data-ingredient="овочі" aria-pressed="false" class="bg-background hover:bg-amber-100 border border-border text-text-main text-xs font-semibold px-3 py-1 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            Овочі
+                        </button>
+                        <button type="button" data-ingredient="крупи" aria-pressed="false" class="bg-background hover:bg-amber-100 border border-border text-text-main text-xs font-semibold px-3 py-1 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            Крупи
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Сітка рецептів -->
+        <section aria-label="Перелік рецептів" class="pb-14 sm:pb-16 lg:pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="catalog-grid" data-catalog-container class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- 1 -->
+                    <article data-recipe-id="toast-egg-greens" data-category="breakfast" data-cook-time="10" data-price="45" data-ingredients="яйця, хліб, сир, зелень, овочі" class="bg-surface border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                        <div class="h-44 bg-gradient-to-tr from-amber-400 via-yellow-400 to-yellow-300 flex items-center justify-center text-white relative">
+                            <i class="fa-solid fa-egg text-5xl drop-shadow-sm" aria-hidden="true"></i>
+                            <span class="absolute top-3 left-3 bg-surface/95 text-text-main text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                                Сніданок
+                            </span>
+                            <span class="absolute top-3 right-3 bg-stone-900/90 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                                10 хв
+                            </span>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col justify-between gap-4">
+                            <div>
+                                <h2 class="font-heading font-bold text-lg text-text-main mb-1.5">Тости з яйцем та зеленню</h2>
+                                <p class="text-sm text-text-muted leading-relaxed mb-3">
+                                    Поживний старт дня за десять хвилин із хрустким хлібом, яйцем, спеціями та свіжою зеленню.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Яйця</span>
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Хліб</span>
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Зелень</span>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-border/70 flex items-center justify-between gap-2">
+                                <span class="text-xs sm:text-sm font-bold text-primary-hover">~45 грн / порція</span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" data-add-menu="toast-egg-greens" aria-label="Додати Тости з яйцем та зеленню до планувальника" class="text-xs font-semibold bg-secondary/80 hover:bg-secondary text-text-main px-3 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                        + У план
+                                    </button>
+                                    <button type="button" data-open-recipe="toast-egg-greens" class="text-xs font-semibold bg-primary hover:bg-primary-hover text-white px-3.5 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">
+                                        Рецепт
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 2 -->
+                    <article data-recipe-id="noodles-veggies-sesame" data-category="lunch" data-cook-time="20" data-price="65" data-ingredients="макарони локшина, овочі, кунжут, соєвий соус" class="bg-surface border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                        <div class="h-44 bg-gradient-to-tr from-orange-500 via-amber-400 to-yellow-300 flex items-center justify-center text-white relative">
+                            <i class="fa-solid fa-plate-wheat text-5xl drop-shadow-sm" aria-hidden="true"></i>
+                            <span class="absolute top-3 left-3 bg-surface/95 text-text-main text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                                Обід
+                            </span>
+                            <span class="absolute top-3 right-3 bg-stone-900/90 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                                20 хв
+                            </span>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col justify-between gap-4">
+                            <div>
+                                <h2 class="font-heading font-bold text-lg text-text-main mb-1.5">Локшина з овочами та кунжутом</h2>
+                                <p class="text-sm text-text-muted leading-relaxed mb-3">
+                                    Ароматна страва на одній сковороді з морквою, перцем, соєвим соусом і кунжутною заправкою.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Локшина</span>
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Овочі</span>
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Кунжут</span>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-border/70 flex items-center justify-between gap-2">
+                                <span class="text-xs sm:text-sm font-bold text-primary-hover">~65 грн / порція</span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" data-add-menu="noodles-veggies-sesame" aria-label="Додати Локшина з овочами та кунжутом до планувальника" class="text-xs font-semibold bg-secondary/80 hover:bg-secondary text-text-main px-3 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                        + У план
+                                    </button>
+                                    <button type="button" data-open-recipe="noodles-veggies-sesame" class="text-xs font-semibold bg-primary hover:bg-primary-hover text-white px-3.5 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">
+                                        Рецепт
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 3 -->
+                    <article data-recipe-id="roasted-potatoes-herbs" data-category="dinner" data-cook-time="25" data-price="50" data-ingredients="картопля, спеції, часник, зелень, олія" class="bg-surface border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                        <div class="h-44 bg-gradient-to-tr from-orange-500 via-orange-400 to-amber-300 flex items-center justify-center text-white relative">
+                            <i class="fa-solid fa-fire-burner text-5xl drop-shadow-sm" aria-hidden="true"></i>
+                            <span class="absolute top-3 left-3 bg-surface/95 text-text-main text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                                Вечеря
+                            </span>
+                            <span class="absolute top-3 right-3 bg-stone-900/90 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                                25 хв
+                            </span>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col justify-between gap-4">
+                            <div>
+                                <h2 class="font-heading font-bold text-lg text-text-main mb-1.5">Рум’яна картопля з травами</h2>
+                                <p class="text-sm text-text-muted leading-relaxed mb-3">
+                                    Ситна вечеря з хрусткою скоринкою, паприкою та часниковим соусом — ідеально для затишного вечора.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Картопля</span>
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Часник</span>
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Трави</span>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-border/70 flex items-center justify-between gap-2">
+                                <span class="text-xs sm:text-sm font-bold text-primary-hover">~50 грн / порція</span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" data-add-menu="roasted-potatoes-herbs" aria-label="Додати Рум’яна картопля з травами до планувальника" class="text-xs font-semibold bg-secondary/80 hover:bg-secondary text-text-main px-3 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                        + У план
+                                    </button>
+                                    <button type="button" data-open-recipe="roasted-potatoes-herbs" class="text-xs font-semibold bg-primary hover:bg-primary-hover text-white px-3.5 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">
+                                        Рецепт
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 4 -->
+                    <article data-recipe-id="chicken-rice-bowl" data-category="lunch" data-cook-time="25" data-price="85" data-ingredients="курка, крупи, рис, овочі, спеції" class="bg-surface border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                        <div class="h-44 bg-gradient-to-tr from-amber-500 via-orange-400 to-yellow-300 flex items-center justify-center text-white relative">
+                            <i class="fa-solid fa-drumstick-bite text-5xl drop-shadow-sm" aria-hidden="true"></i>
+                            <span class="absolute top-3 left-3 bg-surface/95 text-text-main text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                                Обід
+                            </span>
+                            <span class="absolute top-3 right-3 bg-stone-900/90 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                                25 хв
+                            </span>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col justify-between gap-4">
+                            <div>
+                                <h2 class="font-heading font-bold text-lg text-text-main mb-1.5">Куряче філе з рисом та овочами</h2>
+                                <p class="text-sm text-text-muted leading-relaxed mb-3">
+                                    Збалансований обід у контейнері з соковитою куркою, розсипчастим рисом і кукурудзою.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Курка</span>
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Рис</span>
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Овочі</span>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-border/70 flex items-center justify-between gap-2">
+                                <span class="text-xs sm:text-sm font-bold text-primary-hover">~85 грн / порція</span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" data-add-menu="chicken-rice-bowl" aria-label="Додати Куряче філе з рисом та овочами до планувальника" class="text-xs font-semibold bg-secondary/80 hover:bg-secondary text-text-main px-3 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                        + У план
+                                    </button>
+                                    <button type="button" data-open-recipe="chicken-rice-bowl" class="text-xs font-semibold bg-primary hover:bg-primary-hover text-white px-3.5 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">
+                                        Рецепт
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 5 -->
+                    <article data-recipe-id="cheese-quesadilla-snack" data-category="snack" data-cook-time="10" data-price="55" data-ingredients="сир, лаваш, томати, зелень" class="bg-surface border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                        <div class="h-44 bg-gradient-to-tr from-yellow-400 via-amber-400 to-orange-400 flex items-center justify-center text-white relative">
+                            <i class="fa-solid fa-cheese text-5xl drop-shadow-sm" aria-hidden="true"></i>
+                            <span class="absolute top-3 left-3 bg-surface/95 text-text-main text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                                Перекус
+                            </span>
+                            <span class="absolute top-3 right-3 bg-stone-900/90 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                                10 хв
+                            </span>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col justify-between gap-4">
+                            <div>
+                                <h2 class="font-heading font-bold text-lg text-text-main mb-1.5">Хрусткий кесадилья-сендвіч із сиром</h2>
+                                <p class="text-sm text-text-muted leading-relaxed mb-3">
+                                    Швидкий гарячий перекус між парами з тягучим сиром, томатами й зеленню в підсмаженому лаваші.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Сир</span>
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Лаваш</span>
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Томати</span>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-border/70 flex items-center justify-between gap-2">
+                                <span class="text-xs sm:text-sm font-bold text-primary-hover">~55 грн / порція</span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" data-add-menu="cheese-quesadilla-snack" aria-label="Додати Хрусткий кесадилья-сендвіч із сиром до планувальника" class="text-xs font-semibold bg-secondary/80 hover:bg-secondary text-text-main px-3 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                        + У план
+                                    </button>
+                                    <button type="button" data-open-recipe="cheese-quesadilla-snack" class="text-xs font-semibold bg-primary hover:bg-primary-hover text-white px-3.5 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">
+                                        Рецепт
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 6 -->
+                    <article data-recipe-id="omelet-spinach-feta" data-category="breakfast" data-cook-time="10" data-price="48" data-ingredients="яйця, сир, овочі, шпинат, молоко" class="bg-surface border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                        <div class="h-44 bg-gradient-to-tr from-amber-300 via-yellow-400 to-orange-400 flex items-center justify-center text-white relative">
+                            <i class="fa-solid fa-mug-hot text-5xl drop-shadow-sm" aria-hidden="true"></i>
+                            <span class="absolute top-3 left-3 bg-surface/95 text-text-main text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                                Сніданок
+                            </span>
+                            <span class="absolute top-3 right-3 bg-stone-900/90 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                                10 хв
+                            </span>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col justify-between gap-4">
+                            <div>
+                                <h2 class="font-heading font-bold text-lg text-text-main mb-1.5">Омлет із сиром та зеленню</h2>
+                                <p class="text-sm text-text-muted leading-relaxed mb-3">
+                                    Пишний сніданок на одній пательні з яєць, творогу або бринзи й ніжної зелені.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Яйця</span>
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Сир</span>
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Овочі</span>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-border/70 flex items-center justify-between gap-2">
+                                <span class="text-xs sm:text-sm font-bold text-primary-hover">~48 грн / порція</span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" data-add-menu="omelet-spinach-feta" aria-label="Додати Омлет із сиром та зеленню до планувальника" class="text-xs font-semibold bg-secondary/80 hover:bg-secondary text-text-main px-3 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                        + У план
+                                    </button>
+                                    <button type="button" data-open-recipe="omelet-spinach-feta" class="text-xs font-semibold bg-primary hover:bg-primary-hover text-white px-3.5 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">
+                                        Рецепт
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 7 -->
+                    <article data-recipe-id="buckwheat-mushrooms-dinner" data-category="dinner" data-cook-time="20" data-price="52" data-ingredients="крупи, гречка, овочі, цибуля, морква" class="bg-surface border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                        <div class="h-44 bg-gradient-to-tr from-orange-500 via-amber-500 to-yellow-300 flex items-center justify-center text-white relative">
+                            <i class="fa-solid fa-wheat-awn text-5xl drop-shadow-sm" aria-hidden="true"></i>
+                            <span class="absolute top-3 left-3 bg-surface/95 text-text-main text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                                Вечеря
+                            </span>
+                            <span class="absolute top-3 right-3 bg-stone-900/90 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                                20 хв
+                            </span>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col justify-between gap-4">
+                            <div>
+                                <h2 class="font-heading font-bold text-lg text-text-main mb-1.5">Гречка по-домашньому з овочами</h2>
+                                <p class="text-sm text-text-muted leading-relaxed mb-3">
+                                    Тепла бюджетна вечеря з гречки, обсмаженої цибулі, моркви та духмяних спецій.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Крупи</span>
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Овочі</span>
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Спеції</span>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-border/70 flex items-center justify-between gap-2">
+                                <span class="text-xs sm:text-sm font-bold text-primary-hover">~52 грн / порція</span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" data-add-menu="buckwheat-mushrooms-dinner" aria-label="Додати Гречка по-домашньому з овочами до планувальника" class="text-xs font-semibold bg-secondary/80 hover:bg-secondary text-text-main px-3 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                        + У план
+                                    </button>
+                                    <button type="button" data-open-recipe="buckwheat-mushrooms-dinner" class="text-xs font-semibold bg-primary hover:bg-primary-hover text-white px-3.5 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">
+                                        Рецепт
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 8 -->
+                    <article data-recipe-id="pasta-chicken-cream" data-category="dinner" data-cook-time="30" data-price="78" data-ingredients="макарони локшина, курка, сир, часник" class="bg-surface border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                        <div class="h-44 bg-gradient-to-tr from-orange-600 via-orange-400 to-amber-300 flex items-center justify-center text-white relative">
+                            <i class="fa-solid fa-utensils text-5xl drop-shadow-sm" aria-hidden="true"></i>
+                            <span class="absolute top-3 left-3 bg-surface/95 text-text-main text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                                Вечеря
+                            </span>
+                            <span class="absolute top-3 right-3 bg-stone-900/90 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                                30 хв
+                            </span>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col justify-between gap-4">
+                            <div>
+                                <h2 class="font-heading font-bold text-lg text-text-main mb-1.5">Паста з куркою та ніжним соусом</h2>
+                                <p class="text-sm text-text-muted leading-relaxed mb-3">
+                                    Насичена страва для великого апетиту з пасти, курячого філе, часнику й тертого сиру.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Макарони</span>
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Курка</span>
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Сир</span>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-border/70 flex items-center justify-between gap-2">
+                                <span class="text-xs sm:text-sm font-bold text-primary-hover">~78 грн / порція</span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" data-add-menu="pasta-chicken-cream" aria-label="Додати Паста з куркою та ніжним соусом до планувальника" class="text-xs font-semibold bg-secondary/80 hover:bg-secondary text-text-main px-3 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                        + У план
+                                    </button>
+                                    <button type="button" data-open-recipe="pasta-chicken-cream" class="text-xs font-semibold bg-primary hover:bg-primary-hover text-white px-3.5 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">
+                                        Рецепт
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 9 -->
+                    <article data-recipe-id="veggie-cottage-toast" data-category="snack" data-cook-time="10" data-price="38" data-ingredients="сир, овочі, огірок, зелень, хліб" class="bg-surface border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                        <div class="h-44 bg-gradient-to-tr from-yellow-300 via-amber-400 to-orange-400 flex items-center justify-center text-white relative">
+                            <i class="fa-solid fa-carrot text-5xl drop-shadow-sm" aria-hidden="true"></i>
+                            <span class="absolute top-3 left-3 bg-surface/95 text-text-main text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                                Перекус
+                            </span>
+                            <span class="absolute top-3 right-3 bg-stone-900/90 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                                10 хв
+                            </span>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col justify-between gap-4">
+                            <div>
+                                <h2 class="font-heading font-bold text-lg text-text-main mb-1.5">Свіжі хлібці з кисломолочним сиром</h2>
+                                <p class="text-sm text-text-muted leading-relaxed mb-3">
+                                    Легкий бюджетний перекус без варіння — поєднання м’якого сиру, хрустких овочів та зелені.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Сир</span>
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Овочі</span>
+                                    <span class="text-[11px] font-medium bg-background border border-border text-text-main px-2.5 py-0.5 rounded-full">Хлібці</span>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-border/70 flex items-center justify-between gap-2">
+                                <span class="text-xs sm:text-sm font-bold text-primary-hover">~38 грн / порція</span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" data-add-menu="veggie-cottage-toast" aria-label="Додати Свіжі хлібці з кисломолочним сиром до планувальника" class="text-xs font-semibold bg-secondary/80 hover:bg-secondary text-text-main px-3 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                        + У план
+                                    </button>
+                                    <button type="button" data-open-recipe="veggie-cottage-toast" class="text-xs font-semibold bg-primary hover:bg-primary-hover text-white px-3.5 py-1.5 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">
+                                        Рецепт
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Порожній результат -->
+                <div id="catalog-empty-state" class="hidden bg-surface border border-border rounded-3xl p-8 sm:p-12 text-center max-w-xl mx-auto mt-6 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-primary-hover flex items-center justify-center text-xl mx-auto mb-4" aria-hidden="true">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <h2 class="font-heading font-bold text-xl text-text-main mb-2">За обраними фільтрами страв не знайдено</h2>
+                    <p class="text-sm text-text-muted mb-5">
+                        Спробуйте прибрати частину тегів інгредієнтів або збільшити час приготування.
+                    </p>
+                    <button
+                        type="button"
+                        id="empty-reset-btn"
+                        class="bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-5 py-2 rounded-full shadow-sm transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                    >
+                        Показати всі рецепти
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальне вікно перегляду рецепта -->
+    <div id="recipe-modal" role="dialog" aria-modal="true" aria-labelledby="modal-recipe-title" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-xs p-4 flex items-center justify-center">
+        <div class="bg-surface border border-border rounded-3xl max-w-lg w-full p-6 shadow-xl relative space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <span id="modal-recipe-badge" class="inline-block bg-amber-100 text-primary-hover text-xs font-bold px-3 py-0.5 rounded-full">
+                        Сніданок · 10 хв
+                    </span>
+                    <h2 id="modal-recipe-title" class="font-heading font-extrabold text-xl text-text-main mt-2">
+                        Назва страви
+                    </h2>
+                </div>
+                <button
+                    type="button"
+                    id="close-modal-btn"
+                    aria-label="Закрити вікно рецепта"
+                    class="w-9 h-9 rounded-xl bg-background hover:bg-amber-100 border border-border text-text-main flex items-center justify-center transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <p id="modal-recipe-desc" class="text-sm text-text-muted leading-relaxed"></p>
+
+            <div>
+                <h3 class="font-heading font-bold text-xs uppercase tracking-wider text-text-main mb-2">Інгредієнти</h3>
+                <ul id="modal-recipe-ingredients" class="list-disc list-inside text-sm text-text-main space-y-1"></ul>
+            </div>
+
+            <div>
+                <h3 class="font-heading font-bold text-xs uppercase tracking-wider text-text-main mb-2">Приготування</h3>
+                <p id="modal-recipe-steps" class="text-sm text-text-muted leading-relaxed"></p>
+            </div>
+
+            <div class="pt-3 border-t border-border/70 flex flex-wrap items-center justify-between gap-3">
+                <span id="modal-recipe-price" class="font-heading font-bold text-sm text-primary-hover">~45 грн / порція</span>
+                <a href="planner.html" class="bg-primary hover:bg-primary-hover text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                    Планувальник меню та покупок
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer id="footer" class="bg-stone-900 text-stone-300 pt-12 pb-8 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 pb-10">
+            <div class="space-y-3">
+                <a href="index.html" class="inline-flex items-center gap-2 text-white font-heading font-extrabold text-lg rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center" aria-hidden="true">
+                        <i class="fa-solid fa-utensils text-sm"></i>
+                    </span>
+                    <span>Смачно <span class="text-primary">й просто</span></span>
+                </a>
+                <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
+                    Каталог швидких рецептів і планувальник домашнього меню для студентів і молоді.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Навігація</h3>
+                <ul class="space-y-2 text-sm text-stone-400">
+                    <li><a href="index.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Головна</a></li>
+                    <li><a href="catalog.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Каталог рецептів</a></li>
+                    <li><a href="planner.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Планувальник меню та покупок</a></li>
+                    <li><a href="contacts.html" class="hover:text-secondary transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Про сервіс і контакти</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Контакти</h3>
+                <address class="not-italic space-y-2.5 text-sm text-stone-400">
+                    <p class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-location-dot text-secondary w-4 text-center" aria-hidden="true"></i>
+                        <span>м. Львів, простір для студентів</span>
+                    </p>
+                    <p class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-phone text-secondary w-4 text-center" aria-hidden="true"></i>
+                        <a href="tel:+380990001122" class="hover:text-white transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">+38 (099) 000-11-22</a>
+                    </p>
+                    <p class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-envelope text-secondary w-4 text-center" aria-hidden="true"></i>
+                        <a href="mailto:hello@smachno-prosto.ua" class="hover:text-white transition rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">hello@smachno-prosto.ua</a>
+                    </p>
+                </address>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 border-t border-stone-800 text-center text-xs sm:text-sm text-stone-400">
+            &copy; Смачно й просто 2026. Всі права захищені.
+        </div>
+    </footer>
+
+    <script src="js/catalog.js" defer></script>
+</body>
+</html>
